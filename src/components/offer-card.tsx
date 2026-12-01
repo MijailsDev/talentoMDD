@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Banknote, GraduationCap, MapPin } from "lucide-react";
 import { OFFER_TYPES } from "@/lib/constants";
-import { deadlineText, isNew, plural } from "@/lib/format";
+import { deadlineText, hasAccount, isNew, plural } from "@/lib/format";
 import type { OfferWithCompany } from "@/lib/types";
 import { CompanyLogo, Cover, Verified } from "./ui";
 import { SaveButton } from "./save-button";
@@ -20,16 +20,18 @@ export function careersText(ids: string[], careerName: (id: string) => string) {
 
 export function OfferCard({ offer: o, careerName, saved, canSave }: { offer: OfferWithCompany; careerName: (id: string) => string; saved: boolean; canSave: boolean }) {
   const t = OFFER_TYPES[o.type];
+  const centro = !hasAccount(o.company);
   const dl = deadlineText(o.deadline);
+  const soon = dl.soon && !centro;
   const fresh = isNew(o.created_at);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-[translate,scale,border-color,box-shadow] duration-200 ease-out hover:border-peach hover:shadow-[0_26px_50px_rgba(200,0,54,.2)] motion-safe:hover:-translate-y-1 active:not-has-[button:active]:scale-[0.99]">
       <div className="relative mx-2 mt-2 h-[150px] shrink-0 overflow-hidden rounded-2xl">
         <Cover src={o.company.cover_url} className="transition-[scale] duration-300 ease-out motion-safe:group-hover:scale-[1.03]" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/45" />
-        {(dl.soon || fresh) && (
-          <span className={`chip absolute left-3 top-3 ${dl.soon ? "bg-warning-soft text-warning" : "bg-primary text-white"}`}>
-            {dl.soon ? "Cierra pronto" : "Nueva"}
+        {(soon || fresh || centro) && (
+          <span className={`chip absolute left-3 top-3 ${soon ? "bg-warning-soft text-warning" : centro ? "bg-surface text-ink" : "bg-primary text-white"}`}>
+            {soon ? "Cierra pronto" : centro ? "Centro de prácticas" : "Nueva"}
           </span>
         )}
       </div>
@@ -45,7 +47,7 @@ export function OfferCard({ offer: o, careerName, saved, canSave }: { offer: Off
           </Link>
         </h3>
         <p className="flex items-center gap-1.5 text-sm text-ink-2">
-          {o.company.short_name} {o.company.status === "verificada" && <Verified />}
+          {o.company.short_name} {o.company.status === "verificada" && !centro && <Verified />}
         </p>
         <div className="space-y-1 text-[13px] text-ink-2">
           <p className="flex items-start gap-1.5"><MapPin size={15} className="mt-0.5 shrink-0" /> {offerPlace(o)}</p>
@@ -54,7 +56,7 @@ export function OfferCard({ offer: o, careerName, saved, canSave }: { offer: Off
         </div>
         <span className="flex-1" />
         <div className="flex items-center justify-between gap-2 border-t border-line pt-3 text-[13px]">
-          <span className={`font-semibold ${dl.soon ? "text-warning" : "text-ink-2"}`}>{dl.text}</span>
+          <span className={`font-semibold ${soon ? "text-warning" : "text-ink-2"}`}>{centro ? "Postula con la entidad" : dl.text}</span>
           <span className="text-ink-2">{plural(o.vacancies, "vacante", "vacantes")}</span>
         </div>
       </div>

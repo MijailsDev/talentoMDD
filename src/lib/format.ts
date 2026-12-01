@@ -75,3 +75,13 @@ export function str(v: FormDataEntryValue | null) {
 export function cycleText(cycle: number | null) {
   return cycle ? `${cycle}.º ciclo` : "";
 }
+
+/** Una entidad sin cuenta en el portal no recibe postulaciones: es un centro de prácticas de referencia */
+export function hasAccount(c: { owner_id: string | null }) {
+  return c.owner_id !== null;
+}
+
+/** El RUC de marcador (00000000000) no se muestra */
+export function rucText(ruc: string) {
+  return /^0+$/.test(ruc) ? "" : `RUC ${ruc}`;
+}

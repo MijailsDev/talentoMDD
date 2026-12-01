@@ -1,6 +1,7 @@
-import { BadgeCheck, Clock, Globe, Mail, MapPin, Navigation, Phone, Share2 } from "lucide-react";
+import { BadgeCheck, Building2, Clock, Globe, Mail, MapPin, Navigation, Phone, Share2 } from "lucide-react";
 import type { Company } from "@/lib/types";
 import { UNIVERSITY } from "@/lib/constants";
+import { hasAccount } from "@/lib/format";
 import { Avatar } from "./ui";
 import { Gallery } from "./gallery";
 import { OfferMap } from "./map";
@@ -10,10 +11,25 @@ const href = (u: string) => (/^https?:\/\//.test(u) ? u : `https://${u}`);
 
 export function VerifiedBanner({ company }: { company: Company }) {
   if (company.status !== "verificada") return null;
+  if (!hasAccount(company)) return <CentroNotice />;
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-success/20 bg-success-soft p-4 text-success">
       <BadgeCheck className="shrink-0" />
       <p className="text-sm font-semibold">Empresa verificada por la {UNIVERSITY} · aliada desde {company.since_year}</p>
+    </div>
+  );
+}
+
+/** Entidad sin cuenta en el portal: se postula fuera de TalentoMDD */
+export function CentroNotice() {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl border border-line bg-hover p-4 text-ink">
+      <Building2 className="mt-0.5 shrink-0 text-primary" />
+      <p className="text-sm">
+        <strong className="block">Centro de prácticas</strong>
+        Estudiantes de la {UNIVERSITY} han hecho prácticas aquí, pero esta entidad aún no recibe postulaciones por TalentoMDD.
+        Postula directamente con la entidad o coordina con tu Escuela Profesional.
+      </p>
     </div>
   );
 }

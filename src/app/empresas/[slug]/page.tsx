@@ -5,6 +5,7 @@ import { ArrowLeft, BadgeCheck, Briefcase } from "lucide-react";
 import { getCatalog, getCompanyBySlug, getOffers, getSavedIds } from "@/lib/data";
 import { getSession } from "@/lib/auth";
 import { COMPANY_STATUS } from "@/lib/constants";
+import { hasAccount, rucText } from "@/lib/format";
 import { CompanyContact, VerifiedBanner } from "@/components/company-details";
 import { OfferCard } from "@/components/offer-card";
 import { CompanyLogo, Cover, EmptyState } from "@/components/ui";
@@ -24,6 +25,7 @@ export default async function CompanyPage({ params }: Props) {
   const saved = await getSavedIds(s?.uid);
   const canSave = !s || s.profile.role === "estudiante" || s.profile.role === "egresado";
   const isOwner = s?.uid === c.owner_id;
+  const centro = !hasAccount(c);
 
   return (
     <>
@@ -41,7 +43,9 @@ export default async function CompanyPage({ params }: Props) {
             <h1 className="font-display text-[clamp(26px,3.4vw,38px)] font-extrabold leading-[1.15] tracking-[-0.02em]">{c.short_name}</h1>
             <div className="mt-2 flex flex-wrap gap-2">
               <span className="chip bg-primary-soft px-3 py-1 text-[13px] font-bold text-primary">{c.sector}</span>
-              {c.status === "verificada" ? (
+              {centro ? (
+                <span className="chip bg-hover px-3 py-1 text-[13px] font-bold text-ink-2">Centro de prácticas</span>
+              ) : c.status === "verificada" ? (
                 <span className="chip bg-success-soft px-3 py-1 text-[13px] font-bold text-success"><BadgeCheck size={16} /> Empresa verificada por la universidad</span>
               ) : (
                 <span className={`chip px-3 py-1 text-[13px] ${COMPANY_STATUS[c.status].cls}`}>{COMPANY_STATUS[c.status].label}</span>
@@ -54,12 +58,15 @@ export default async function CompanyPage({ params }: Props) {
           </div>
         </header>
 
-        <dl className="grid gap-3.5 sm:grid-cols-3">
-          {[
-            [String(c.interns_count), "practicantes de la universidad recibidos"],
-            [String(c.since_year), `año de alianza · ${Math.max(new Date().getFullYear() - c.since_year, 0)} años de convenio`],
-            [String(offers.length), "ofertas activas ahora"],
-          ].map(([v, k]) => (
+        <dl className={`grid gap-3.5 ${centro ? "sm:grid-cols-1" : "sm:grid-cols-3"}`}>
+          {(centro
+            ? [[String(offers.length), "áreas de prácticas identificadas"]]
+            : [
+                [String(c.interns_count), "practicantes de la universidad recibidos"],
+                [String(c.since_year), `año de alianza · ${Math.max(new Date().getFullYear() - c.since_year, 0)} años de convenio`],
+                [String(offers.length), "ofertas activas ahora"],
+              ]
+          ).map(([v, k]) => (
             <div key={k} className="card p-[18px]">
               <dd className="font-display text-[32px] font-extrabold text-primary">{v}</dd>
               <dt className="text-sm text-ink-2">{k}</dt>
@@ -70,7 +77,7 @@ export default async function CompanyPage({ params }: Props) {
         <section className="card p-6 sm:p-7">
           <h2 className="mb-2.5 font-sans text-[21px] font-extrabold">Acerca de la empresa</h2>
           <p className="leading-relaxed">{c.description}</p>
-          <p className="mt-3 text-sm text-ink-2">Razón social: {c.legal_name} · RUC {c.ruc}</p>
+          <p className="mt-3 text-sm text-ink-2">Razón social: {[c.legal_name, rucText(c.ruc)].filter(Boolean).join(" · ")}</p>
           <div className="mt-6"><VerifiedBanner company={c} /></div>
         </section>
 

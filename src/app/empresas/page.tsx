@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, Building2, MapPin } from "lucide-react";
 import { getActiveOfferCounts, getCompanies } from "@/lib/data";
-import { plural } from "@/lib/format";
+import { hasAccount, plural } from "@/lib/format";
 import { CompanyLogo, Cover, EmptyState, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Empresas aliadas" };
@@ -39,7 +39,8 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
                   <h2 className="mt-1 font-sans text-lg font-extrabold leading-snug">{c.short_name}</h2>
                   <div className="flex flex-wrap gap-1.5">
                     <span className="chip bg-primary-soft text-primary">{c.sector}</span>
-                    {c.status === "verificada" && <span className="chip bg-success-soft text-success"><BadgeCheck size={14} /> Verificada{c.since_year ? ` · aliada desde ${c.since_year}` : ""}</span>}
+                    {!hasAccount(c) && <span className="chip bg-hover text-ink-2">Centro de prácticas</span>}
+                    {c.status === "verificada" && hasAccount(c) && <span className="chip bg-success-soft text-success"><BadgeCheck size={14} /> Verificada{c.since_year ? ` · aliada desde ${c.since_year}` : ""}</span>}
                   </div>
                   <p className="line-clamp-3 flex-1 text-sm leading-normal text-ink-2">{c.description}</p>
                   <div className="mt-2 flex items-center justify-between gap-2 border-t border-line pt-3 text-[13px]">

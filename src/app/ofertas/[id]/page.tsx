@@ -6,8 +6,8 @@ import { getCatalog, getOffer, getOffers, getSavedIds } from "@/lib/data";
 import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { OFFER_TYPES } from "@/lib/constants";
-import { cycleText, deadlineText, fmtDateLong, plural } from "@/lib/format";
-import { CompanyContact, VerifiedBanner } from "@/components/company-details";
+import { cycleText, deadlineText, fmtDateLong, hasAccount, plural, rucText } from "@/lib/format";
+import { CentroNotice, CompanyContact, VerifiedBanner } from "@/components/company-details";
 import { offerPlace } from "@/components/offer-card";
 import { ApplyButton } from "@/components/apply-button";
 import { SaveButton } from "@/components/save-button";
@@ -58,6 +58,9 @@ export default async function OfferPage({ params }: Props) {
     applied = !!data;
   }
   const applyState = !s ? "guest" : applied ? "applied" : dl.closed || !o.is_active ? "closed" : !isStudent ? "not-allowed" : "can-apply";
+  // Sin cuenta en el portal nadie recibiría la postulación, y su fecha de cierre es solo referencial
+  const centro = !hasAccount(c);
+  const apply = centro ? <CentroNotice /> : <ApplyButton offerId={o.id} title={o.title} company={c.short_name} state={applyState} cvName={s?.profile.cv_name ?? null} needsCv={o.type !== "vol"} />;
 
   const similar = (await getOffers({}))
     .filter((x) => x.id !== o.id && x.career_ids.some((k) => o.career_ids.includes(k)))
@@ -74,7 +77,7 @@ export default async function OfferPage({ params }: Props) {
     [Timer, "Duración", o.duration],
     [CalendarDays, "Inicio", o.start_text],
     [Users, "Vacantes", plural(o.vacancies, "vacante", "vacantes")],
-    [CalendarClock, "Fecha límite", fmtDateLong(o.deadline)],
+    [CalendarClock, "Fecha límite", centro ? "Según la convocatoria de la entidad" : fmtDateLong(o.deadline)],
   ];
 
   return (
@@ -96,19 +99,20 @@ export default async function OfferPage({ params }: Props) {
               <div className="flex flex-wrap gap-2">
                 <span className={`chip px-3 py-1 text-[13px] font-extrabold ${t.cls}`}>{t.label}</span>
                 <span className="chip bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{o.mode}</span>
-                {dl.soon && <span className="chip bg-warning-soft px-3 py-1 text-[13px] font-extrabold text-warning">{dl.text}</span>}
+                {dl.soon && !centro && <span className="chip bg-warning-soft px-3 py-1 text-[13px] font-extrabold text-warning">{dl.text}</span>}
+                {centro && <span className="chip bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">Centro de prácticas</span>}
                 {!o.is_active && <span className="chip bg-error-soft px-3 py-1 text-[13px] font-extrabold text-error">Oferta inactiva</span>}
               </div>
               <h1 className="font-display text-[clamp(28px,3.8vw,44px)] font-extrabold leading-[1.1] tracking-[-0.02em]">{o.title}</h1>
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[17px] font-semibold">
-                <Link href={`/empresas/${c.slug}`} className="flex items-center gap-1.5 hover:underline">{c.short_name} {c.status === "verificada" && <BadgeCheck size={20} className="text-[#9FE0B5]" aria-label="Empresa verificada" />}</Link>
+                <Link href={`/empresas/${c.slug}`} className="flex items-center gap-1.5 hover:underline">{c.short_name} {c.status === "verificada" && !centro && <BadgeCheck size={20} className="text-[#9FE0B5]" aria-label="Empresa verificada" />}</Link>
                 <span className="flex items-center gap-1.5 text-[15px] font-medium text-white/85"><MapPin size={16} /> {offerPlace(o)}</span>
               </p>
             </div>
             <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
-              <div className="min-w-48 flex-1 [&_.btn-primary]:h-[50px] [&_.btn-primary]:px-6">
-                <ApplyButton offerId={o.id} title={o.title} company={c.short_name} state={applyState} cvName={s?.profile.cv_name ?? null} needsCv={o.type !== "vol"} />
-              </div>
+              {!centro && (
+                <div className="min-w-48 flex-1 [&_.btn-primary]:h-[50px] [&_.btn-primary]:px-6">{apply}</div>
+              )}
               {isStudent && <div className="[&>button]:h-[50px]"><SaveButton offerId={o.id} saved={saved.has(o.id)} variant="full" /></div>}
             </div>
           </div>
@@ -185,12 +189,12 @@ export default async function OfferPage({ params }: Props) {
               <CompanyLogo company={c} size={56} />
               <div className="flex-1">
                 <h2 className="text-xl font-extrabold">{c.short_name}</h2>
-                <p className="text-sm text-ink-2">{c.legal_name} · RUC {c.ruc} · {c.sector}</p>
+                <p className="text-sm text-ink-2">{[c.legal_name, rucText(c.ruc), c.sector].filter(Boolean).join(" · ")}</p>
               </div>
               <Link href={`/empresas/${c.slug}`} className="btn-outline btn-sm">Ver perfil de la empresa</Link>
             </div>
             <p className="mb-5 leading-relaxed text-ink-2">{c.description}</p>
-            <div className="mb-6"><VerifiedBanner company={c} /></div>
+            {!centro && <div className="mb-6"><VerifiedBanner company={c} /></div>}
             <CompanyContact company={c} />
           </section>
         </div>
@@ -203,10 +207,10 @@ export default async function OfferPage({ params }: Props) {
               <li className="flex justify-between gap-3"><span className="text-ink-2">Modalidad</span><strong>{o.mode}</strong></li>
               <li className="flex justify-between gap-3"><span className="text-ink-2">Vacantes</span><strong>{o.vacancies}</strong></li>
               <li className="flex justify-between gap-3"><span className="text-ink-2">Pago</span><strong className="text-right">{o.paid ? "Remunerada" : "No remunerada"}</strong></li>
-              <li className="flex justify-between gap-3"><span className="text-ink-2">Cierra</span><strong className={dl.soon ? "text-warning" : ""}>{fmtDateLong(o.deadline)}</strong></li>
+              <li className="flex justify-between gap-3"><span className="text-ink-2">Cierra</span>{centro ? <strong className="text-right">Según la entidad</strong> : <strong className={dl.soon ? "text-warning" : ""}>{fmtDateLong(o.deadline)}</strong>}</li>
             </ul>
-            <div className="hidden space-y-2 lg:block">
-              <ApplyButton offerId={o.id} title={o.title} company={c.short_name} state={applyState} cvName={s?.profile.cv_name ?? null} needsCv={o.type !== "vol"} />
+            <div className={centro ? "space-y-2" : "hidden space-y-2 lg:block"}>
+              {apply}
               {isStudent && <div className="[&>button]:w-full"><SaveButton offerId={o.id} saved={saved.has(o.id)} variant="full" /></div>}
             </div>
             <ShareButton title={o.title} />

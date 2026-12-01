@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Briefcase, Building2, CheckCircle2, ChevronDown
 import { getCatalog, getActiveOfferCounts, getCompanies, getOffers, getSavedIds, getStats } from "@/lib/data";
 import { getSession } from "@/lib/auth";
 import { CAREER_PHOTOS, FAQS, FALLBACK_COVER, HERO_PHOTO, OFFER_TYPES, TEAM_PHOTO, UNIVERSITY, WORK_MODES } from "@/lib/constants";
-import { plural } from "@/lib/format";
+import { hasAccount, plural } from "@/lib/format";
 import { OfferCard } from "@/components/offer-card";
 import { CompanyLogo, Cover, Verified } from "@/components/ui";
 import { CountUp, Marquee, Parallax, Reveal } from "@/components/motion";
@@ -263,7 +263,7 @@ function CompanyChip({ c, n, hidden }: { c: HomeCompany; n: number; hidden?: boo
       <div className="flex items-center gap-3 p-3.5">
         <CompanyLogo company={c} size={48} className="relative -mt-10 border-[3px] border-surface" />
         <div className="min-w-0">
-          <p className="flex items-center gap-1 truncate text-[15px] font-bold">{c.short_name} <Verified size={15} /></p>
+          <p className="flex items-center gap-1 truncate text-[15px] font-bold">{c.short_name} {hasAccount(c) && <Verified size={15} />}</p>
           <p className="truncate text-[13px] text-ink-2">{c.sector} · {plural(n, "oferta", "ofertas")}</p>
         </div>
       </div>
