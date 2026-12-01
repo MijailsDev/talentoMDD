@@ -47,8 +47,8 @@ const one = async (sql, p) => (await db.query(sql, p)).rows[0];
 const signup = async (email, meta) => (await one(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [email, meta])).id;
 
 // --- Datos ---
-ok((await one('select count(*)::int n from public.offers')).n === 16, 'seed: 16 ofertas');
-ok((await one('select count(*)::int n from public.companies')).n === 11, 'seed: 11 empresas');
+ok((await one('select count(*)::int n from public.offers')).n === 12, 'seed: 12 ofertas');
+ok((await one('select count(*)::int n from public.companies')).n === 9, 'seed: 9 empresas');
 
 // --- Registro ---
 await rejects(() => signup('alguien@gmail.com', { role: 'estudiante' }), 'registro: estudiante con correo no institucional es rechazado');
@@ -61,7 +61,7 @@ const admin = await signup('admin@unamad.edu.pe', { role: 'docente' });
 await db.query(`update public.profiles set role = 'admin' where id = $1`, [admin]);
 
 // --- Lectura pública ---
-ok((await as(null, () => one('select count(*)::int n from public.offers'))).n === 16, 'anon: ve las 16 ofertas públicas');
+ok((await as(null, () => one('select count(*)::int n from public.offers'))).n === 12, 'anon: ve las 12 ofertas públicas');
 ok((await as(null, () => one('select count(*)::int n from public.profiles'))).n === 0, 'anon: no ve perfiles');
 ok((await as(student, () => one('select count(*)::int n from public.profiles'))).n === 1, 'estudiante: solo ve su propio perfil');
 ok((await as(student, () => db.query('select * from public.community_directory()'))).rows.length === 2, 'comunidad: directorio muestra estudiantes (no admins ni empresas)');
@@ -93,7 +93,7 @@ ok(myOffer.featured === false, 'empresa verificada: publica oferta, pero no pued
 const app = await as(student, () => one(`insert into public.applications (offer_id, student_id, status) values ($1, $2, 'aceptado') returning id, status`, [myOffer.id, student]));
 ok(app.status === 'postulado', 'postulación: siempre inicia como "postulado"');
 await rejects(() => as(student, () => db.query(`insert into public.applications (offer_id, student_id) values ($1, $2)`, [myOffer.id, student])), 'postulación: no se duplica');
-const closed = await one(`update public.offers set deadline = current_date - 1 where title = 'Practicante de inventario forestal' returning id`);
+const closed = await one(`update public.offers set deadline = current_date - 1 where title = 'Prácticas en gestión y supervisión forestal' returning id`);
 await rejects(() => as(student, () => db.query(`insert into public.applications (offer_id, student_id) values ($1, $2)`, [closed.id, student])), 'postulación: rechazada si la convocatoria cerró');
 const grad = await one(`select id from public.offers where graduates_only and deadline >= current_date limit 1`);
 await rejects(() => as(student, () => db.query(`insert into public.applications (offer_id, student_id) values ($1, $2)`, [grad.id, student])), 'postulación: estudiante no postula a oferta solo para egresados');
@@ -121,7 +121,7 @@ ok((await as(student2, () => db.query('select id from public.offers where id = $
 ok((await as(student, () => db.query('select id from public.offers where id = $1', [myOffer.id]))).rows.length === 1, 'oferta inactiva: el postulante aún la ve en su historial');
 
 const stats = await as(null, () => one('select * from public.portal_stats()'));
-ok(Number(stats.active_offers) > 0 && Number(stats.companies) === 12, 'portal_stats: contadores públicos');
+ok(Number(stats.active_offers) > 0 && Number(stats.companies) === 10, 'portal_stats: contadores públicos');
 
 console.log(failed ? `\n${failed} verificación(es) fallaron` : '\nTodo correcto');
 process.exit(failed ? 1 : 0);
