@@ -7,7 +7,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
       <div className="grid overflow-hidden rounded-[26px] border border-line bg-surface shadow-[var(--shadow-card)] lg:grid-cols-2">
         <div className="relative min-h-[240px] bg-[radial-gradient(120%_100%_at_20%_10%,#b5341a,#8c2710)] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={AUTH_PHOTO} alt="Campus universitario" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={AUTH_PHOTO} alt="Vista aérea del campus rodeado de bosque amazónico" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/10 to-dark/80" />
           <div className="absolute inset-x-[clamp(20px,4vw,40px)] bottom-[clamp(20px,4vw,40px)] flex flex-col gap-2.5">
             <span className="cinta h-2 w-24 rounded-sm" aria-hidden />

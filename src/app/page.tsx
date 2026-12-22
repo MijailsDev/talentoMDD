@@ -91,7 +91,7 @@ export default async function Home() {
             <div className="relative aspect-[4/4.4] overflow-hidden lg:aspect-[4/3] rounded-[200px_200px_32px_32px] bg-peach shadow-[0_40px_80px_rgba(0,0,0,.4)] outline outline-1 outline-offset-[10px] outline-white/25">
               <Parallax className="absolute -inset-y-10 inset-x-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HERO_PHOTO} alt="Estudiantes trabajando en equipo" width={1600} height={1067} fetchPriority="high" className="h-full w-full object-cover" />
+                <img src={HERO_PHOTO} alt="Docente y estudiantes de la UNAMAD con cuentos amazónicos ilustrados" width={1600} height={1067} fetchPriority="high" className="h-full w-full object-cover" />
               </Parallax>
             </div>
             {/* Guacamayo posado sobre el arco de la foto (ilustración provisional de la demo) */}
@@ -235,7 +235,7 @@ export default async function Home() {
           </div>
           <div className="relative min-h-[300px] bg-[radial-gradient(120%_100%_at_30%_20%,#b5341a,#8c2710)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={TEAM_PHOTO} alt="Equipo de trabajo en una oficina" width={1400} height={933} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={TEAM_PHOTO} alt="Estudiantes de Ingeniería Agroindustrial presentando sus productos" width={1400} height={933} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </Reveal>
       </section>
