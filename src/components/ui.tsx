@@ -3,7 +3,7 @@ import { initials } from "@/lib/format";
 import type { Company } from "@/lib/types";
 import { FALLBACK_COVER } from "@/lib/constants";
 
-const AVATAR_COLORS = ["#C80036", "#0C1844", "#2F5E4C", "#7A4E2A", "#683F70", "#A1002C", "#3E5563"];
+const AVATAR_COLORS = ["#B5341A", "#0F2E24", "#2F6B4F", "#7A4E2A", "#683F70", "#8C2710", "#3E5563"];
 
 export function Avatar({ name, url, size = 40, className = "" }: { name: string; url?: string | null; size?: number; className?: string }) {
   const color = AVATAR_COLORS[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % AVATAR_COLORS.length];

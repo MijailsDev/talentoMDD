@@ -132,7 +132,7 @@ export function NavBar({ user, children }: { user: NavUser; children: React.Reac
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_8px_24px_rgba(200,0,54,.12)]" : ""}`}
+      className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_8px_24px_rgba(15,46,36,.12)]" : ""}`}
     >
       <div className="container-x flex h-[72px] items-center gap-6">
         {children}
