@@ -94,7 +94,7 @@ export default async function Home() {
                 <img src={HERO_PHOTO} alt="Docente y estudiantes de la UNAMAD con cuentos amazónicos ilustrados" width={1600} height={1067} fetchPriority="high" className="h-full w-full object-cover" />
               </Parallax>
             </div>
-            {/* Guacamayo posado sobre el arco de la foto (ilustración provisional de la demo) */}
+            {/* Guacamayo posado en la cima del arco: sus patas sujetan el borde y la cola, recortada, queda detrás de la foto para no tapar caras */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/ilustraciones/guacamayo.svg"
@@ -102,7 +102,7 @@ export default async function Home() {
               aria-hidden
               width={200}
               height={320}
-              className="pointer-events-none absolute right-[18%] z-[2] h-auto w-[var(--gw)] drop-shadow-[0_10px_14px_rgba(0,0,0,.35)] [--gw:clamp(78px,9vw,118px)] [top:calc(var(--gw)*-0.96)]"
+              className="pointer-events-none absolute left-1/2 z-[2] h-auto w-[var(--gw)] -translate-x-[47.5%] drop-shadow-[0_10px_14px_rgba(0,0,0,.35)] [clip-path:inset(0_0_38.75%_0)] [--gw:clamp(78px,9vw,118px)] [top:calc(var(--gw)*-0.98_-_9px)]"
             />
             {spotlight && (
               <Link href={`/ofertas/${spotlight.id}`} className="absolute bottom-7 left-2 flex max-w-[290px] items-center gap-3 rounded-2xl border border-line bg-surface py-3 pl-3 pr-4 text-ink shadow-[var(--shadow-pop)] transition-[translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-1 active:scale-[0.98] sm:-left-5">
