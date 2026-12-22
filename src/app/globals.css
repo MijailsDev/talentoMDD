@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
-/* ===== Tokens de marca (los mismos del prototipo TalentoMDD) ===== */
+/* ===== Tokens de marca: paleta "Madre de Dios" =====
+   selva profunda (dark) · rojo achiote / guacamayo (primary) · amarillo guacamayo (peach)
+   · arcilla del río (coral) · crema de castaña (cream, bg). Respaldo del diseño anterior
+   en ../respaldo-diseno-original/ */
 @theme {
-  --color-primary: #c80036;
-  --color-primary-hover: #a1002c;
-  --color-primary-soft: #fdece2;
-  --color-secondary: #a1002c;
-  --color-dark: #0c1844;
-  --color-cream: #fff5e1;
-  --color-peach: #f4c7b0;
-  --color-coral: #e88a72;
-  --color-bg: #fff9ef;
+  --color-primary: #b5341a;
+  --color-primary-hover: #93280f;
+  --color-primary-soft: #fcebdd;
+  --color-secondary: #8c2710;
+  --color-dark: #0f2e24;
+  --color-selva: #2f6b4f;
+  --color-cream: #fff4de;
+  --color-peach: #f4c14f;
+  --color-coral: #d9822b;
+  --color-bg: #fcf7ec;
   --color-surface: #ffffff;
   --color-surface-2: #fffcf5;
-  --color-hover: #fbeee3;
-  --color-ink: #1f1f1f;
-  --color-ink-2: #4f4a5c;
-  --color-line: #efe0d6;
-  --color-line-strong: #d2b8aa;
+  --color-hover: #f6eedd;
+  --color-ink: #1c1e1a;
+  --color-ink-2: #4a4e43;
+  --color-line: #ece2cf;
+  --color-line-strong: #cdbb9c;
   /* Borde de controles de formulario: ≥3:1 sobre blanco y crema (WCAG 1.4.11) */
-  --color-line-field: #9c8174;
+  --color-line-field: #8a7b66;
   --color-success: #2e7048;
   --color-success-soft: #e6f3ea;
   --color-warning: #8a5300;
@@ -31,21 +35,21 @@
   --font-display: var(--font-bricolage), var(--font-hanken), system-ui, sans-serif;
 
   --radius-card: 22px;
-  --shadow-card: 0 10px 30px rgba(200, 0, 54, 0.1);
-  --shadow-pop: 0 18px 50px rgba(12, 24, 68, 0.22);
+  --shadow-card: 0 10px 30px rgba(181, 52, 26, 0.1);
+  --shadow-pop: 0 18px 50px rgba(15, 46, 36, 0.22);
 
   /* Salida fuerte para interfaz: arranca rápido y responde al instante */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Patrones andino-amazónicos del diseño (banda textil, motivo suave, cinta y grano) */
+/* Patrones amazónicos (río, hojas, cinta y grano); colores de la paleta Madre de Dios */
 :root {
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  --pat-band:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%20preserveAspectRatio%3D'none'%3E%3Crect%20width%3D'120'%20height%3D'120'%20fill%3D'%23F4C7B0'%2F%3E%3Crect%20width%3D'120'%20height%3D'22'%20fill%3D'%23E88A72'%2F%3E%3Cpath%20d%3D'M10%203C17%207%2017%2015%2010%2019C3%2015%203%207%2010%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M10%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M30%203C37%207%2037%2015%2030%2019C23%2015%2023%207%2030%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M30%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M50%203C57%207%2057%2015%2050%2019C43%2015%2043%207%2050%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M50%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M70%203C77%207%2077%2015%2070%2019C63%2015%2063%207%2070%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M70%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M90%203C97%207%2097%2015%2090%2019C83%2015%2083%207%2090%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M90%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M110%203C117%207%20117%2015%20110%2019C103%2015%20103%207%20110%203Z'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M110%205V17'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'1'%2F%3E%3Crect%20y%3D'22'%20width%3D'120'%20height%3D'3'%20fill%3D'%23A1002C'%2F%3E%3Crect%20y%3D'25'%20width%3D'120'%20height%3D'40'%20fill%3D'%23FFF5E1'%2F%3E%3Cg%20fill%3D'none'%20stroke%3D'%23A1002C'%20stroke-width%3D'3'%20stroke-linecap%3D'square'%3E%3Cpath%20d%3D'M0%2045H10V33H30V45H20V39'%2F%3E%3Cpath%20d%3D'M30%2045H40V57H60V45H50V51'%2F%3E%3Cpath%20d%3D'M60%2045H70V33H90V45H80V39'%2F%3E%3Cpath%20d%3D'M90%2045H100V57H120V45H110V51'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23C80036'%3E%3Crect%20x%3D'3'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'44'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'14'%20y%3D'55'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'53'%20y%3D'35'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'63'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'104'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'74'%20y%3D'55'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'113'%20y%3D'35'%20width%3D'3'%20height%3D'3'%2F%3E%3C%2Fg%3E%3Crect%20y%3D'65'%20width%3D'120'%20height%3D'3'%20fill%3D'%23A1002C'%2F%3E%3Crect%20y%3D'68'%20width%3D'120'%20height%3D'20'%20fill%3D'%23E88A72'%2F%3E%3Cpath%20d%3D'M0%2078%20Q5%2070%2010%2078%20T20%2078%20Q25%2070%2030%2078%20T40%2078%20Q45%2070%2050%2078%20T60%2078%20Q65%2070%2070%2078%20T80%2078%20Q85%2070%2090%2078%20T100%2078%20Q105%2070%20110%2078%20T120%2078'%20fill%3D'none'%20stroke%3D'%23FFF5E1'%20stroke-width%3D'2.5'%2F%3E%3Crect%20y%3D'88'%20width%3D'120'%20height%3D'2'%20fill%3D'%23A1002C'%2F%3E%3Crect%20y%3D'90'%20width%3D'120'%20height%3D'30'%20fill%3D'%23F4C7B0'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23C80036'%2F%3E%3Cpath%20d%3D'M15%2098L20%20105L15%20112L10%20105Z'%20fill%3D'%23FFF5E1'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23C80036'%2F%3E%3Cpath%20d%3D'M45%2098L50%20105L45%20112L40%20105Z'%20fill%3D'%23FFF5E1'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'75'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23C80036'%2F%3E%3Cpath%20d%3D'M75%2098L80%20105L75%20112L70%20105Z'%20fill%3D'%23FFF5E1'%2F%3E%3Ccircle%20cx%3D'75'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'105'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23C80036'%2F%3E%3Cpath%20d%3D'M105%2098L110%20105L105%20112L100%20105Z'%20fill%3D'%23FFF5E1'%2F%3E%3Ccircle%20cx%3D'105'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'105'%20r%3D'2'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'105'%20r%3D'2'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'105'%20r%3D'2'%20fill%3D'%23A1002C'%2F%3E%3Ccircle%20cx%3D'90'%20cy%3D'105'%20r%3D'2'%20fill%3D'%23A1002C'%2F%3E%3C%2Fsvg%3E");
-  --pat-soft:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'90'%20height%3D'90'%20viewBox%3D'0%200%2090%2090'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23C80036'%20stroke-opacity%3D'.24'%20stroke-width%3D'1.5'%3E%3Cpath%20d%3D'M45%2028C55%2034%2055%2050%2045%2060C35%2050%2035%2034%2045%2028Z'%2F%3E%3Cpath%20d%3D'M45%2032V57'%2F%3E%3Cpath%20d%3D'M0%2012H8V4H16'%2F%3E%3Cpath%20d%3D'M74%2086H82V78H90'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23E88A72'%20fill-opacity%3D'.28'%3E%3Ccircle%20cx%3D'12'%20cy%3D'70'%20r%3D'3'%2F%3E%3Ccircle%20cx%3D'78'%20cy%3D'20'%20r%3D'3'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'5'%20r%3D'1.6'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'85'%20r%3D'1.6'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --pat-cinta:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'10'%20viewBox%3D'0%200%2030%2010'%3E%3Crect%20width%3D'30'%20height%3D'10'%20fill%3D'%23A1002C'%2F%3E%3Cpath%20d%3D'M0%206Q7.5%201%2015%206T30%206'%20fill%3D'none'%20stroke%3D'%23F4C7B0'%20stroke-width%3D'1.6'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'6'%20r%3D'1.2'%20fill%3D'%23E88A72'%2F%3E%3C%2Fsvg%3E");
-  --pat-hero:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'40'%20viewBox%3D'0%200%20120%2040'%20preserveAspectRatio%3D'none'%3E%3Crect%20width%3D'120'%20height%3D'40'%20fill%3D'%23F4C7B0'%2F%3E%3Crect%20width%3D'120'%20height%3D'3'%20fill%3D'%23C80036'%2F%3E%3Crect%20y%3D'37'%20width%3D'120'%20height%3D'3'%20fill%3D'%23C80036'%2F%3E%3Cg%20fill%3D'none'%20stroke%3D'%23C80036'%20stroke-width%3D'3'%20stroke-linecap%3D'square'%3E%3Cpath%20d%3D'M0%2020H10V8H30V20H20V14'%2F%3E%3Cpath%20d%3D'M30%2020H40V32H60V20H50V26'%2F%3E%3Cpath%20d%3D'M60%2020H70V8H90V20H80V14'%2F%3E%3Cpath%20d%3D'M90%2020H100V32H120V20H110V26'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --grad-brand: linear-gradient(100deg, #e0705a, #c80036 50%, #0c1844);
+  --pat-band:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%20preserveAspectRatio%3D'none'%3E%3Crect%20width%3D'120'%20height%3D'120'%20fill%3D'%23F4C14F'%2F%3E%3Crect%20width%3D'120'%20height%3D'22'%20fill%3D'%23D9822B'%2F%3E%3Cpath%20d%3D'M10%203C17%207%2017%2015%2010%2019C3%2015%203%207%2010%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M10%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M30%203C37%207%2037%2015%2030%2019C23%2015%2023%207%2030%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M30%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M50%203C57%207%2057%2015%2050%2019C43%2015%2043%207%2050%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M50%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M70%203C77%207%2077%2015%2070%2019C63%2015%2063%207%2070%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M70%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M90%203C97%207%2097%2015%2090%2019C83%2015%2083%207%2090%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M90%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M110%203C117%207%20117%2015%20110%2019C103%2015%20103%207%20110%203Z'%20fill%3D'%238C2710'%2F%3E%3Cpath%20d%3D'M110%205V17'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Crect%20y%3D'22'%20width%3D'120'%20height%3D'3'%20fill%3D'%238C2710'%2F%3E%3Crect%20y%3D'25'%20width%3D'120'%20height%3D'40'%20fill%3D'%23FFF4DE'%2F%3E%3Cg%20fill%3D'none'%20stroke%3D'%238C2710'%20stroke-width%3D'3'%20stroke-linecap%3D'square'%3E%3Cpath%20d%3D'M0%2045H10V33H30V45H20V39'%2F%3E%3Cpath%20d%3D'M30%2045H40V57H60V45H50V51'%2F%3E%3Cpath%20d%3D'M60%2045H70V33H90V45H80V39'%2F%3E%3Cpath%20d%3D'M90%2045H100V57H120V45H110V51'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23B5341A'%3E%3Crect%20x%3D'3'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'44'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'14'%20y%3D'55'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'53'%20y%3D'35'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'63'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'104'%20y%3D'29'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'74'%20y%3D'55'%20width%3D'3'%20height%3D'3'%2F%3E%3Crect%20x%3D'113'%20y%3D'35'%20width%3D'3'%20height%3D'3'%2F%3E%3C%2Fg%3E%3Crect%20y%3D'65'%20width%3D'120'%20height%3D'3'%20fill%3D'%238C2710'%2F%3E%3Crect%20y%3D'68'%20width%3D'120'%20height%3D'20'%20fill%3D'%23D9822B'%2F%3E%3Cpath%20d%3D'M0%2078%20Q5%2070%2010%2078%20T20%2078%20Q25%2070%2030%2078%20T40%2078%20Q45%2070%2050%2078%20T60%2078%20Q65%2070%2070%2078%20T80%2078%20Q85%2070%2090%2078%20T100%2078%20Q105%2070%20110%2078%20T120%2078'%20fill%3D'none'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'2.5'%2F%3E%3Crect%20y%3D'88'%20width%3D'120'%20height%3D'2'%20fill%3D'%238C2710'%2F%3E%3Crect%20y%3D'90'%20width%3D'120'%20height%3D'30'%20fill%3D'%23F4C14F'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23B5341A'%2F%3E%3Cpath%20d%3D'M15%2098L20%20105L15%20112L10%20105Z'%20fill%3D'%23FFF4DE'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23B5341A'%2F%3E%3Cpath%20d%3D'M45%2098L50%20105L45%20112L40%20105Z'%20fill%3D'%23FFF4DE'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'75'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23B5341A'%2F%3E%3Cpath%20d%3D'M75%2098L80%20105L75%20112L70%20105Z'%20fill%3D'%23FFF4DE'%2F%3E%3Ccircle%20cx%3D'75'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'105'%20cy%3D'105'%20r%3D'9'%20fill%3D'%23B5341A'%2F%3E%3Cpath%20d%3D'M105%2098L110%20105L105%20112L100%20105Z'%20fill%3D'%23FFF4DE'%2F%3E%3Ccircle%20cx%3D'105'%20cy%3D'105'%20r%3D'1.8'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'105'%20r%3D'2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'105'%20r%3D'2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'105'%20r%3D'2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'90'%20cy%3D'105'%20r%3D'2'%20fill%3D'%238C2710'%2F%3E%3C%2Fsvg%3E");
+  --pat-soft:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'90'%20height%3D'90'%20viewBox%3D'0%200%2090%2090'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23B5341A'%20stroke-opacity%3D'.24'%20stroke-width%3D'1.5'%3E%3Cpath%20d%3D'M45%2028C55%2034%2055%2050%2045%2060C35%2050%2035%2034%2045%2028Z'%2F%3E%3Cpath%20d%3D'M45%2032V57'%2F%3E%3Cpath%20d%3D'M0%2012H8V4H16'%2F%3E%3Cpath%20d%3D'M74%2086H82V78H90'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23D9822B'%20fill-opacity%3D'.28'%3E%3Ccircle%20cx%3D'12'%20cy%3D'70'%20r%3D'3'%2F%3E%3Ccircle%20cx%3D'78'%20cy%3D'20'%20r%3D'3'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'5'%20r%3D'1.6'%2F%3E%3Ccircle%20cx%3D'45'%20cy%3D'85'%20r%3D'1.6'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pat-cinta:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'10'%20viewBox%3D'0%200%2030%2010'%3E%3Crect%20width%3D'30'%20height%3D'10'%20fill%3D'%232F6B4F'%2F%3E%3Cpath%20d%3D'M0%206Q7.5%201%2015%206T30%206'%20fill%3D'none'%20stroke%3D'%23F4C14F'%20stroke-width%3D'1.6'%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'6'%20r%3D'1.2'%20fill%3D'%23D9822B'%2F%3E%3C%2Fsvg%3E");
+  --pat-hero:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'40'%20viewBox%3D'0%200%20120%2040'%20preserveAspectRatio%3D'none'%3E%3Crect%20width%3D'120'%20height%3D'40'%20fill%3D'%23F4C14F'%2F%3E%3Crect%20width%3D'120'%20height%3D'3'%20fill%3D'%23B5341A'%2F%3E%3Crect%20y%3D'37'%20width%3D'120'%20height%3D'3'%20fill%3D'%23B5341A'%2F%3E%3Cpath%20d%3D'M0%2020Q15%206%2030%2020T60%2020T90%2020T120%2020'%20fill%3D'none'%20stroke%3D'%23B5341A'%20stroke-width%3D'3'%2F%3E%3Cpath%20d%3D'M15%2023C21%2026.5%2021%2031.5%2015%2035C9%2031.5%209%2026.5%2015%2023Z'%20fill%3D'%232F6B4F'%2F%3E%3Cpath%20d%3D'M15%2025V33.5'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M45%205C51%208.5%2051%2013.5%2045%2017C39%2013.5%2039%208.5%2045%205Z'%20fill%3D'%232F6B4F'%2F%3E%3Cpath%20d%3D'M45%207V15.5'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M75%2023C81%2026.5%2081%2031.5%2075%2035C69%2031.5%2069%2026.5%2075%2023Z'%20fill%3D'%232F6B4F'%2F%3E%3Cpath%20d%3D'M75%2025V33.5'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M105%205C111%208.5%20111%2013.5%20105%2017C99%2013.5%2099%208.5%20105%205Z'%20fill%3D'%232F6B4F'%2F%3E%3Cpath%20d%3D'M105%207V15.5'%20stroke%3D'%23FFF4DE'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'20'%20r%3D'2.2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'20'%20r%3D'2.2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'90'%20cy%3D'20'%20r%3D'2.2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'20'%20r%3D'2.2'%20fill%3D'%238C2710'%2F%3E%3Ccircle%20cx%3D'120'%20cy%3D'20'%20r%3D'2.2'%20fill%3D'%238C2710'%2F%3E%3C%2Fsvg%3E");
+  --grad-brand: linear-gradient(100deg, #d9822b, #b5341a 50%, #0f2e24);
 }
 
 html {
@@ -106,7 +110,7 @@ h1, h2, h3 {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-[15px] font-semibold transition-[translate,scale,background-color,border-color,color,filter] duration-150 ease-out cursor-pointer active:scale-[0.97] disabled:active:scale-100 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap;
 }
 @utility btn-primary {
-  @apply btn bg-primary font-bold text-white hover:brightness-110 motion-safe:hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:hover:brightness-100 shadow-[0_8px_20px_rgba(200,0,54,.28)];
+  @apply btn bg-primary font-bold text-white hover:brightness-110 motion-safe:hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:hover:brightness-100 shadow-[0_8px_20px_rgba(181,52,26,.28)];
 }
 @utility btn-line {
   @apply btn border-[1.5px] border-primary font-bold text-primary hover:bg-primary-soft;
@@ -314,7 +318,7 @@ textarea.field {
 .bg-textil {
   background-color: var(--color-secondary);
   /* Velo rojo oscuro y plano: da 4.5:1 o más al texto en toda la franja, a donde el coral no llegaba */
-  background-image: linear-gradient(rgba(161, 0, 44, 0.92), rgba(161, 0, 44, 0.92)), var(--pat-band);
+  background-image: linear-gradient(rgba(140, 39, 16, 0.92), rgba(140, 39, 16, 0.92)), var(--pat-band);
   background-size: 100% 100%, 120px 120px;
 }
 /* Encaja filas enteras del textil en el alto de la franja de cifras */
@@ -328,7 +332,7 @@ textarea.field {
   }
 }
 .bg-textil-dark {
-  background-image: linear-gradient(135deg, rgba(12, 24, 68, 0.96), rgba(12, 24, 68, 0.88)), var(--pat-band);
+  background-image: linear-gradient(135deg, rgba(15, 46, 36, 0.96), rgba(15, 46, 36, 0.88)), var(--pat-band);
   background-size: 100% 100%, 120px 120px;
 }
 /* Fondo del héroe del inicio: azul plano, sin degradados */
@@ -494,7 +498,7 @@ body::after {
 }
 
 .grad-text {
-  background: linear-gradient(100deg, #e0705a, #c80036 50%, #0c1844);
+  background: linear-gradient(100deg, #d9822b, #b5341a 50%, #0f2e24);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

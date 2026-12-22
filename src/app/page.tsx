@@ -9,7 +9,7 @@ import { CompanyLogo, Cover, Verified } from "@/components/ui";
 import { CountUp, Marquee, Parallax, Reveal } from "@/components/motion";
 import { CareerIcon } from "@/components/career-icon";
 
-const TILE_COLORS = ["#A1002C", "#2F5E4C", "#7A4E2A", "#3E5A2E", "#5A3A2C", "#C80036", "#3E5563", "#2E4A3A"];
+const TILE_COLORS = ["#8C2710", "#2F6B4F", "#7A4E2A", "#3E5A2E", "#5A3A2C", "#B5341A", "#3E5563", "#0F2E24"];
 // Por debajo de este número, la cifra de miembros resta credibilidad: no se muestra
 const MIN_MEMBERS = 20;
 
@@ -87,13 +87,23 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="animate-rise relative mx-auto w-full min-w-0 max-w-[520px] [animation-delay:200ms] lg:max-w-none">
+          <div className="animate-rise relative mx-auto mt-[72px] w-full min-w-0 max-w-[520px] [animation-delay:200ms] lg:mt-0 lg:max-w-none">
             <div className="relative aspect-[4/4.4] overflow-hidden lg:aspect-[4/3] rounded-[200px_200px_32px_32px] bg-peach shadow-[0_40px_80px_rgba(0,0,0,.4)] outline outline-1 outline-offset-[10px] outline-white/25">
               <Parallax className="absolute -inset-y-10 inset-x-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HERO_PHOTO} alt="Estudiantes trabajando en equipo" width={1600} height={1067} fetchPriority="high" className="h-full w-full object-cover" />
+                <img src={HERO_PHOTO} alt="Docente y estudiantes de la UNAMAD con cuentos amazónicos ilustrados" width={1600} height={1067} fetchPriority="high" className="h-full w-full object-cover" />
               </Parallax>
             </div>
+            {/* Guacamayo posado sobre el arco de la foto (ilustración provisional de la demo) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ilustraciones/guacamayo.svg"
+              alt=""
+              aria-hidden
+              width={200}
+              height={320}
+              className="pointer-events-none absolute right-[18%] z-[2] h-auto w-[var(--gw)] drop-shadow-[0_10px_14px_rgba(0,0,0,.35)] [--gw:clamp(78px,9vw,118px)] [top:calc(var(--gw)*-0.96)]"
+            />
             {spotlight && (
               <Link href={`/ofertas/${spotlight.id}`} className="absolute bottom-7 left-2 flex max-w-[290px] items-center gap-3 rounded-2xl border border-line bg-surface py-3 pl-3 pr-4 text-ink shadow-[var(--shadow-pop)] transition-[translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-1 active:scale-[0.98] sm:-left-5">
                 <CompanyLogo company={spotlight.company} size={44} />
@@ -109,7 +119,7 @@ export default async function Home() {
       </section>
 
       {/* Cifras */}
-      <section aria-label="Cifras" className="bg-textil textil-cuadrado relative mx-auto mt-[clamp(24px,3vw,40px)] w-[calc(100%-2rem)] max-w-[1180px] overflow-hidden rounded-[26px] text-white shadow-[0_30px_60px_rgba(200,0,54,.28)] sm:w-[calc(100%-3rem)]">
+      <section aria-label="Cifras" className="bg-textil textil-cuadrado relative mx-auto mt-[clamp(24px,3vw,40px)] w-[calc(100%-2rem)] max-w-[1180px] overflow-hidden rounded-[26px] text-white shadow-[0_30px_60px_rgba(140,39,16,.28)] sm:w-[calc(100%-3rem)]">
         <div className={`grid gap-6 px-[clamp(20px,4vw,40px)] py-10 ${showMembers ? "grid-cols-2 md:grid-cols-4" : "sm:grid-cols-3"}`}>
           {[
             [stats.offers, "Ofertas activas", Briefcase],
@@ -211,7 +221,7 @@ export default async function Home() {
       <section className="container-x pt-[clamp(56px,7vw,96px)]">
         <Reveal className="grid overflow-hidden rounded-[26px] bg-dark text-white md:grid-cols-2">
           <div className="bg-textil-dark flex flex-col gap-[18px] p-[clamp(28px,5vw,56px)]">
-            <span className="self-start rounded-full bg-[rgba(232,181,168,.18)] px-3 py-1.5 text-[13px] font-bold text-peach">Para empresas</span>
+            <span className="self-start rounded-full bg-[rgba(244,193,79,.16)] px-3 py-1.5 text-[13px] font-bold text-peach">Para empresas</span>
             <h2 className="section-title mt-0">Encuentra talento de la {UNIVERSITY}</h2>
             <ul className="flex flex-col gap-2.5 text-base text-white">
               {["Publicación gratuita para empresas con convenio", "Perfiles académicos verificados por la universidad", "Gestión de postulantes y convenios de prácticas en un solo lugar"].map((b) => (
@@ -223,9 +233,9 @@ export default async function Home() {
               <Link href="/empresas" className="btn h-12 border-[1.5px] border-white/50 px-[22px] text-base font-bold text-white hover:bg-white/10">Ver empresas aliadas</Link>
             </div>
           </div>
-          <div className="relative min-h-[300px] bg-[radial-gradient(120%_100%_at_30%_20%,#c80036,#a1002c)]">
+          <div className="relative min-h-[300px] bg-[radial-gradient(120%_100%_at_30%_20%,#b5341a,#8c2710)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={TEAM_PHOTO} alt="Equipo de trabajo en una oficina" width={1400} height={933} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={TEAM_PHOTO} alt="Estudiantes de Ingeniería Agroindustrial presentando sus productos" width={1400} height={933} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </Reveal>
       </section>

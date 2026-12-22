@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: `Prácticas pre-profesionales, empleos y voluntariados para estudiantes y egresados de la ${UNIVERSITY}, con empresas verificadas de Madre de Dios.`,
 };
 
-export const viewport: Viewport = { themeColor: "#0c1844" };
+export const viewport: Viewport = { themeColor: "#0f2e24" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

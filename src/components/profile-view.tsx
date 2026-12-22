@@ -6,7 +6,7 @@ import { Avatar } from "./ui";
 
 export type PublicProfile = Pick<Profile, "id" | "role" | "first_name" | "last_name" | "career_id" | "cycle" | "grad_year" | "headline" | "location" | "about" | "skills" | "languages" | "experience" | "projects" | "certifications" | "avatar_url" | "cover_url"> & { email?: string };
 
-const COVER_BG = "linear-gradient(120deg,#E0705A,#C80036 45%,#0C1844)";
+const COVER_BG = "linear-gradient(120deg,#D9822B,#B5341A 45%,#0F2E24)";
 
 export function ProfileHeader({ p, careerName, actions, extra }: { p: PublicProfile; careerName: string; actions?: React.ReactNode; extra?: React.ReactNode }) {
   const name = `${p.first_name} ${p.last_name}`.trim();

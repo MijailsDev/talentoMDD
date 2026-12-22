@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { LocateFixed } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
-const PIN = '<div style="width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C80036;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)"></div>';
+const PIN = '<div style="width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#B5341A;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)"></div>';
 const CENTER: [number, number] = [-12.5933, -69.1891]; // Puerto Maldonado
 
 /** Mapa para marcar la ubicación de la empresa; guarda lat/lng en inputs ocultos */
